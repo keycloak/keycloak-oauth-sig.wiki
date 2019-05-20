@@ -26,3 +26,9 @@
   * FAPI R/W OP w/ MTLS : [MTLS]のSection 2 [Mutual TLS for OAuth Client Authentication
 ](https://tools.ietf.org/html/draft-ietf-oauth-mtls-14#section-2)にある方法（クライアントの証明書の利用）。
   * FAPI R/W OP w/ Private Key : OIDCのSection 9 [Client Authentication](https://openid.net/specs/openid-connect-core-1_0.html#ClientAuthentication)にある方法の内、private_key_jwtによる方法。
+
+# リソースサーバーの存在
+
+OP向けのConformance Testですが、FAPI-RW-ID2の要件に準拠したリソースサーバーを用意する必要があるようです。`AbstractFAPIRWID2ServerTestModule`の`requestProtectedResource()`あたりを参照ください。
+
+また、リソースサーバーは、OpenBankingの一部の[仕様](https://openbanking.atlassian.net/wiki/spaces/DZ/pages/5785171/Account+and+Transaction+API+Specification+-+v1.1.0#AccountandTransactionAPISpecification-v1.1.0-Endpoints)に沿って実装する必要があるように見えます。`CallAccountsEndpointWithBearerToken`あたりを参照ください。
